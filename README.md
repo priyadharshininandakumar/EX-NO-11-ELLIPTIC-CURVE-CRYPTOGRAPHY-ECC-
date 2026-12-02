@@ -23,11 +23,59 @@ To Implement ELLIPTIC CURVE CRYPTOGRAPHY(ECC)
 5. Security: ECC’s security relies on the Elliptic Curve Discrete Logarithm Problem (ECDLP), making it highly secure with shorter key lengths compared to traditional methods like RSA.
 
 ## Program:
+```
 
+#include <stdio.h>
 
+int main()
+{
+    int p, a, b, x, y, d;
+    int i, m, inv, lambda, nx, ny;
 
+    printf("Enter prime number: ");
+    scanf("%d", &p);
+
+    printf("Enter a and b: ");
+    scanf("%d %d", &a, &b);
+
+    printf("Enter base point (x, y): ");
+    scanf("%d %d", &x, &y);
+
+    printf("Enter private key: ");
+    scanf("%d", &d);
+
+    int gx = x, gy = y;
+
+    for (i = 1; i < d; i++)
+    {
+        m = (3 * x * x + a) % p;
+
+        inv = 1;
+        while ((m * inv) % p != 1)
+            inv++;
+
+        lambda = (m * inv) % p;
+
+        nx = (lambda * lambda - 2 * x) % p;
+        ny = (lambda * (x - nx) - y) % p;
+
+        if (nx < 0) nx += p;
+        if (ny < 0) ny += p;
+
+        x = nx;
+        y = ny;
+    }
+
+    printf("\nElliptic Curve Cryptography\n");
+    printf("Base Point G = (%d, %d)\n", gx, gy);
+    printf("Private Key = %d\n", d);
+    printf("Public Key Q = (%d, %d)\n", x, y);
+
+    return 0;
+}
+```
 ## Output:
-
+<img width="892" height="593" alt="image" src="https://github.com/user-attachments/assets/815170ef-7e5a-4fca-bea1-1738161a5715" />
 
 ## Result:
 The program is executed successfully
